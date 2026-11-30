@@ -38,16 +38,18 @@ export const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(function M
           {title}
         </Heading>
       </div>
-      <p className="ds-metric-card__value-row">
-        <span className="ds-metric-card__value">{value}</span>
-        {unit != null && unit !== false && <span className="ds-metric-card__unit">{unit}</span>}
-      </p>
-      {hasComparison && (
-        <div className="ds-metric-card__comparison">
-          {trend}
-          {comparison != null && comparison !== false && <span className="ds-metric-card__comparison-text">{comparison}</span>}
-        </div>
-      )}
+      <div className="ds-metric-card__body">
+        <p className="ds-metric-card__value-row">
+          <span className="ds-metric-card__value">{value}</span>
+          {unit != null && unit !== false && <span className="ds-metric-card__unit">{unit}</span>}
+        </p>
+        {hasComparison && (
+          <div className="ds-metric-card__comparison">
+            {trend}
+            {comparison != null && comparison !== false && <span className="ds-metric-card__comparison-text">{comparison}</span>}
+          </div>
+        )}
+      </div>
     </div>
   );
 });

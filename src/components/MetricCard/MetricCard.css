@@ -1,9 +1,12 @@
 /*
- * Metric Card — Figma `metric-card` (697:4487): column m-3 apart; padding 16, radius 12, white background and
- * drop shadow 0 1 8 / 12% — padding and colour are remote library variables (padding/6, color/background/white;
- * figma-issues F69): same-value p-4 and colors/surface/page; radius border-radius/rounded-[12px] (local Figma variable
- * since 2026-10-19); the shadow values equal effect elevation-3.
- *   header:     20px icon (icon/tertiary), p-1_5, title sm/leading-normal/medium (text/secondary)
+ * Metric Card — Figma `metric-card` (697:4487): vertical, hug height (124px with every part), padding 16, header and
+ * body 8 apart (m-2, 2026-11-30 Figma — was 12); radius 12, white background and drop shadow 0 1 8 / 12% — padding
+ * and colour are remote library variables (padding/6, color/background/white; figma-issues F69): same-value p-4 and
+ * colors/surface/page; radius border-radius/rounded-[12px] (local Figma variable since 2026-10-19); the shadow values
+ * equal effect elevation-3.
+ *   header:     20px tall, 20px icon (icon/tertiary), p-1_5, title sm/leading-normal/medium (text/secondary)
+ *   body:       Value / Comparison container (1882:9687, 2026-11-30): vertical, no padding, rows 4 apart (m-1) —
+ *               36px value row + 24px comparison row = 64px
  *   value row:  value 3xl/leading-normal/semibold (text/primary), p-1_5, unit sm/leading-normal/normal
  *               (text/secondary), baseline-aligned
  *   comparison: metric-trend, p-2, text xs/leading-normal/normal (text/secondary)
@@ -13,7 +16,7 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-margin-m-3);
+  gap: var(--spacing-margin-m-2);
   padding: var(--spacing-padding-p-4);
   border-radius: var(--border-radius-rounded-12px);
   background-color: var(--colors-surface-page);
@@ -50,6 +53,12 @@
   font-weight: var(--typography-sm-leading-normal-medium-font-weight);
   line-height: var(--typography-sm-leading-normal-medium-line-height);
   letter-spacing: var(--typography-sm-leading-normal-medium-letter-spacing);
+}
+
+.ds-metric-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-margin-m-1);
 }
 
 .ds-metric-card__value-row {

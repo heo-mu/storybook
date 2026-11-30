@@ -7,6 +7,14 @@
 
 첫 배포 버전 제안: **0.1.0**(외부 배포 전이므로 아래 변경을 첫 버전에 포함) — [docs/breaking-changes.md](docs/breaking-changes.md).
 
+### MetricCard 내부 간격 — Figma 동기화 (2026-11-30)
+
+- **Changed — MetricCard 간격**(Figma metric-card 697:4487, 사용자 수정): 머리글과 본문 사이 12 → 8(`m-2`), 값 행과 비교 행 사이 12 → 4(`m-1`) —
+  값 · 비교 행을 Figma Value / Comparison 컨테이너(1882:9687)처럼 `.ds-metric-card__body`로 묶었습니다. 카드 높이는 내용대로(모든 부분 136 → 124, 비교 없음 100 → 96).
+  padding 16 · 아이콘 20 · 아이콘과 제목 6은 이미 같았습니다. 글자 · 색 · 아이콘 · 모서리 · 그림자 · Props는 그대로(참조 이미지 띠 비교로 3 엔진 확인).
+- **스토리**: Gallery "Variants"에 Figma 간격 검사(play). Figma MCP 인증이 없어 값은 사용자가 준 Figma 값 기준이고, 로컬 Figma 스냅샷(`figma/geometry` · `figma/reference`의
+  metric-card)은 변경 전이라 다시 내보내기 전까지 `verify-figma metric-card`가 높이와 아래 두 행 위치를 다르게 보고합니다.
+
 ### Input 읽기 전용 — 조작하지 않음 (2026-11-30)
 
 - **Fixed — Input `readOnly`**: 네이티브 `readonly`만 넘겨 클릭 · Tab · 라벨 클릭 · `focus()`로 포커스를 받고 커서 · 글자 선택이 생기던 문제. 이제 Tab에서 빠지고(`tabIndex=-1`),

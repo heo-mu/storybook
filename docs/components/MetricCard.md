@@ -55,7 +55,10 @@ Figma 변형으로 그리지 않는 동작입니다. Figma **Design System Rules
 
 컴포넌트 JSDoc(Storybook Props 표)을 한국어 사용 설명으로 바꾸면서 옮긴 기술 정보입니다.
 
-- 머리글(아이콘 + 제목) · 값과 단위 · 비교 행(증감 + 문구)은 `m-3` 간격이며, 흰 카드(padding 16, 모서리 12, `elevation-3` 그림자) 안에 있습니다.
+- 흰 카드(padding 16, 모서리 12, `elevation-3` 그림자) 안에 머리글(높이 20, 아이콘 20 + 제목, 사이 6)과 본문이 8(`m-2`) 간격으로 쌓입니다.
+  본문은 Figma Value / Comparison 컨테이너(1882:9687 — padding 0)이고 값과 단위 행 · 비교 행(증감 + 문구)이 4(`m-1`) 간격입니다(36 + 4 + 24 = 64).
+  높이는 내용대로(Hug) — 모든 부분이 있으면 124, 비교가 없으면 96. 2026-11-30 Figma 변경 전에는 세 줄이 `m-3`(12) 간격, 높이 136이었습니다.
+  같은 값의 `m-*` · `p-*` 변수 중 어느 쪽에 연결됐는지는 Figma를 다시 읽어 확인해야 합니다(이번 작업은 Figma MCP 인증이 없어 사용자가 준 값 기준).
 - 값은 `3xl/leading-normal/semibold`, 비교 행은 Figma comparison row(`trend` + "Comparison" 글자)입니다.
 
 
