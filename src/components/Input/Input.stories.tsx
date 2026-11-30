@@ -37,7 +37,7 @@ const meta = {
     required: { control: 'boolean', description: '필수 — 라벨 뒤 점 표시, 화면 낭독기가 "필수"로 읽음' },
     invalid: { control: 'boolean', description: '오류 — 빨간 테두리로 표시' },
     disabled: { control: 'boolean', description: '비활성 — 입력할 수 없음' },
-    readOnly: { control: 'boolean', description: '읽기 전용 — 값을 볼 수만 있음' },
+    readOnly: { control: 'boolean', description: '읽기 전용 — 값을 보여 주기만 함. 클릭 · Tab · 라벨로 포커스를 받지 않고 입력 · 선택 없음(disabled와 달리 값은 제출되고 화면 낭독기가 읽음)' },
     clearable: { control: 'boolean', description: '마우스를 올리거나 키보드 포커스를 받으면 지우기 버튼(X) 표시' },
     type: { control: 'select', options: ['text', 'password', 'email', 'tel', 'number', 'url'] },
   },

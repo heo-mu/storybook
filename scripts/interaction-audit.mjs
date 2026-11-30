@@ -1156,6 +1156,55 @@ const flows = {
     await story('components-input-input--read-only');
     expect((await root().getByRole('textbox').first().getAttribute('readonly')) !== null, 'read-only input lacks readonly');
   },
+  async 'Input — read-only: no focus from click, Tab, label or focus(); no typing, caret, selection or hover change'() {
+    await story('components-input-showcase--read-only-interaction');
+    await playDone();
+    await page.mouse.click(5, 5);
+    const ro = root().getByRole('textbox', { name: '회원 번호' });
+    const name = root().getByRole('textbox', { name: '이름' });
+    const memo = root().getByRole('textbox', { name: '메모' });
+    const value = await ro.inputValue();
+    const isFocused = (loc) => loc.evaluate((e) => document.activeElement === e);
+    const look = () => ro.evaluate((e) => { const s = getComputedStyle(e.closest('.ds-field__control')); return `${s.boxShadow} ${s.backgroundColor}`; });
+    const rest = await look();
+    const box = await ro.boundingBox();
+    const x = box.x + 12; const y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await sleep(100);
+    expect((await look()) === rest, 'hover changed the read-only field');
+    const cursor = await page.evaluate(([px, py]) => getComputedStyle(document.elementFromPoint(px, py)).cursor, [x, y]);
+    expect(cursor !== 'text', `text cursor over the read-only value (${cursor})`);
+    await page.mouse.click(x, y);
+    expect(!(await isFocused(ro)), 'click focused the read-only field');
+    expect((await look()) === rest, 'click changed the read-only look (focus border)');
+    await page.keyboard.type('xy');
+    await page.keyboard.press('Delete');
+    expect((await ro.inputValue()) === value, 'typing changed the read-only value');
+    await page.mouse.dblclick(x, y);
+    await page.mouse.move(box.x + 2, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width - 4, y, { steps: 6 });
+    await page.mouse.up();
+    const selected = await ro.evaluate((e) => e.selectionEnd - e.selectionStart + (document.activeElement === e ? 1 : 0));
+    expect(selected === 0, 'double click / drag selected or focused the read-only value');
+    expect(!(await page.evaluate(() => String(getSelection()).includes('A-2026'))), 'drag selected the read-only value');
+    await root().getByText('회원 번호', { exact: true }).click();
+    expect(!(await isFocused(ro)), 'label click focused the read-only field');
+    await name.click();
+    await page.keyboard.press('Tab');
+    expect(await isFocused(memo), `Tab did not skip the read-only fields (${JSON.stringify(await active())})`);
+    await page.keyboard.press('Shift+Tab');
+    expect(await isFocused(name), `Shift+Tab did not skip the read-only fields (${JSON.stringify(await active())})`);
+    await ro.evaluate((e) => e.focus());
+    expect(await isFocused(name), 'focus() from code left focus on the read-only field');
+    const eye = root().getByRole('button', { name: '비밀번호 표시' });
+    expect(await eye.isDisabled(), 'read-only password eye is still a control');
+    const memoBefore = await memo.inputValue(); // the story's play function has already typed here
+    await memo.click();
+    await page.keyboard.press('End');
+    await page.keyboard.type('메모');
+    expect((await memo.inputValue()) === `${memoBefore}메모`, 'a normal field next to read-only ones does not take input');
+  },
   async 'SearchField — typing shows the clear button, Escape clears'() {
     await story('components-searchfield-searchfield--playground');
     const field = root().getByRole('searchbox');

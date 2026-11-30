@@ -47,6 +47,21 @@
   --ds-field-icon: var(--colors-input-outline-icon-read-only);
 }
 
+/* Read-only takes no interaction (Input.tsx cancels the press and keeps focus out): an arrow instead of the text cursor,
+ * and neither the container nor the value can be selected (a drag from outside would otherwise reach into the value in
+ * WebKit). Not pointer-events: none — Firefox then exposes the field as off-screen and accessibility hit-testing
+ * (touch / mouse exploration) cannot find it. Hover changes nothing: the read-only colours above already win over
+ * :hover and :focus-within (Figma has no Read-only hover). */
+.ds-input[data-readonly] .ds-field__control,
+.ds-input[data-readonly] .ds-field__input {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ds-input[data-readonly] .ds-field__input {
+  cursor: default;
+}
+
 .ds-input[data-disabled] {
   --ds-field-bg: var(--colors-input-outline-background-disabled);
   --ds-field-border-color: var(--colors-input-outline-border-disabled);

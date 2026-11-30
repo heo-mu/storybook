@@ -211,6 +211,78 @@ export const Interaction: Story = {
   },
 };
 
+/** 읽기 전용 칸은 값만 보여 줍니다 — 클릭 · Tab · 라벨 클릭 · focus()로 포커스를 받지 않고, 입력 · 선택이 없습니다.
+ * 앞뒤의 일반 칸은 그대로 동작합니다(Tab은 이름 → 메모로 건너뜀). */
+export const ReadOnlyInteraction: Story = {
+  name: "Read-only",
+  render: () => (
+    <div style={{ width: 320, display: 'grid', gap: 24 }}>
+      <Input label="이름" placeholder="이름 입력" />
+      <Input label="회원 번호" defaultValue="A-2026-0042" message="가입할 때 정해져 바꿀 수 없습니다." readOnly />
+      <Input label="비밀번호" type="password" defaultValue="secret123" readOnly />
+      <Input label="메모" placeholder="메모 입력" />
+    </div>
+  ),
+  play: async ({ canvas, userEvent, step }) => {
+    const name = canvas.getByRole('textbox', { name: '이름' });
+    const memo = canvas.getByRole('textbox', { name: '메모' });
+    const readOnly = canvas.getByRole<HTMLInputElement>('textbox', { name: '회원 번호' });
+    const password = canvas.getByLabelText('비밀번호');
+    await step('value, read-only state and description stay available to assistive technology', async () => {
+      await expect(readOnly).toHaveValue('A-2026-0042');
+      await expect(readOnly).toHaveAttribute('readonly');
+      await expect(readOnly).toBeEnabled();
+      await expect(readOnly).toHaveAccessibleDescription('가입할 때 정해져 바꿀 수 없습니다.');
+      await expect(readOnly.closest('.ds-input')).toHaveAttribute('data-readonly');
+      await expect(readOnly.closest('.ds-input')!.querySelector('.ds-input__clear')).toBeNull();
+    });
+    await step('Tab and Shift+Tab skip the read-only fields and the read-only eye', async () => {
+      await userEvent.click(name);
+      await expect(name).toHaveFocus();
+      await userEvent.tab();
+      await expect(memo).toHaveFocus();
+      await userEvent.tab({ shift: true });
+      await expect(name).toHaveFocus();
+    });
+    await step('clicking the value does not focus it: arrow cursor, no caret, no selection', async () => {
+      await expect(getComputedStyle(readOnly).cursor).toBe('default');
+      await expect(getComputedStyle(readOnly).userSelect).toBe('none');
+      await userEvent.click(readOnly);
+      await expect(readOnly).not.toHaveFocus();
+      await userEvent.dblClick(readOnly);
+      await expect(readOnly).not.toHaveFocus();
+      await expect(readOnly.selectionEnd! - readOnly.selectionStart!).toBe(0);
+    });
+    await step('clicking the label does not focus the field', async () => {
+      await userEvent.click(canvas.getByText('회원 번호'));
+      await expect(readOnly).not.toHaveFocus();
+    });
+    await step('typing changes nothing', async () => {
+      await userEvent.keyboard('abc{Backspace}{Delete}');
+      await expect(readOnly).toHaveValue('A-2026-0042');
+    });
+    await step('focus() from code goes straight back to the element that had focus', async () => {
+      name.focus();
+      readOnly.focus();
+      await expect(name).toHaveFocus();
+      password.focus();
+      await expect(name).toHaveFocus();
+    });
+    await step('read-only password: the eye is shown in the read-only colour but is not a control', async () => {
+      const eye = canvas.getByRole('button', { name: '비밀번호 표시' });
+      await expect(eye).toBeDisabled();
+      await expect(password).toHaveAttribute('type', 'password');
+      await expect(password).toHaveValue('secret123');
+    });
+    await step('the normal fields still take focus and input', async () => {
+      await userEvent.click(canvas.getByText('메모'));
+      await expect(memo).toHaveFocus();
+      await userEvent.keyboard('안녕');
+      await expect(memo).toHaveValue('안녕');
+    });
+  },
+};
+
 /** Label, error and message wiring for assistive technology. */
 export const Accessibility: Story = {
   name: "Accessibility",

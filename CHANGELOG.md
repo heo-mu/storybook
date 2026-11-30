@@ -7,6 +7,14 @@
 
 첫 배포 버전 제안: **0.1.0**(외부 배포 전이므로 아래 변경을 첫 버전에 포함) — [docs/breaking-changes.md](docs/breaking-changes.md).
 
+### Input 읽기 전용 — 조작하지 않음 (2026-11-30)
+
+- **Fixed — Input `readOnly`**: 네이티브 `readonly`만 넘겨 클릭 · Tab · 라벨 클릭 · `focus()`로 포커스를 받고 커서 · 글자 선택이 생기던 문제. 이제 Tab에서 빠지고(`tabIndex=-1`),
+  누르거나 라벨을 눌러도 포커스 · 선택이 시작되지 않으며, 그래도 들어온 포커스는 직전 요소로 돌아갑니다. 화살표 커서, 마우스를 올려도 모습 그대로, 비밀번호 눈 버튼은 누를 수 없음.
+  `disabled`로 바꾸지 않아 값 제출과 접근성 트리(라벨 · 값 · 읽기 전용 상태)는 그대로입니다 — Windows UI Automation으로 Chromium · Firefox 확인.
+  다른 상태(Default · Hover · Focus · Completed · Error · Disabled)와 Input을 쓰는 Slider 입력 칸은 변화 없음. Figma에는 조작 규칙이 없어 Input Rules 행 추가를 기다립니다(`INPU-08`).
+- **스토리 · 검증**: Input Gallery "Read-only"(play — 클릭 · Tab · 라벨 · `focus()` · 입력 · 눈 버튼 · 옆의 일반 칸), `verify:interaction`에 실제 포인터 · 키보드 흐름(3 엔진).
+
 ### 전체 시스템 QA — Figma · Storybook · Docs 일괄 정리 (2026-11-03)
 
 - **Figma 수정**(사용자 승인 작업, [figma-fix-requests AQ절](docs/figma-fix-requests.md) — 17건): 같은 값의 외부 변수 → 로컬(dropdown-menu · dropdown-menu-sub 테두리 두께 ·

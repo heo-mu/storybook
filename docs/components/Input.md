@@ -67,6 +67,17 @@ Figma 변형으로 그리지 않는 동작입니다. Figma **Design System Rules
 - `INPU-06` **삭제한 토큰**(2026-10-29): 라벨이 모든 상태에서 `text/secondary`라 `input/outline/label/*` 4개를 삭제했습니다([figma-fix-requests AC절](../figma-fix-requests.md)). 코드 변화 없음.
 - `INPU-07` **눈 아이콘 상태 색**(2026-11-03, F117 해결): 2026-10-30 아이콘 교체 뒤 `password_field` 눈 21개가 외부 라이브러리 `colors/icon/secondary`(#404b5d)에 묶여 Figma의 비활성 · 읽기 전용 눈도 진한 색이었습니다. 상태별 로컬 `colors/input/outline/icon/{hover,focus,completed,error,disabled,read-only}`(Focus-on은 focus)로 다시 연결해 비활성 · 읽기 전용 눈이 #a1a8b5가 됐습니다 — 코드는 원래 이 색이라 변화 없음, 참조 이미지만 다시 내보냄(바뀐 픽셀은 그 눈 상자 안 794개).
 
+### Figma 반영 대기
+
+Figma 정리를 기다리는 항목입니다. 정리될 때까지 아래처럼 구현합니다.
+
+- `INPU-08` **Read-only는 조작하지 않음**(2026-11-30 사용자 요청): Figma에는 Read-only 모양(State=Read-only, `…/read-only` 토큰)만 있고 조작 규칙은 없습니다(Input Rules 1849:9416에 없음).
+  네이티브 `readonly`만으로는 수정만 막히고 클릭 · Tab · 라벨 · `focus()`로 포커스 · 커서 · 글자 선택이 생겨, 읽기 전용 칸은 조작을 받지 않게 했습니다 —
+  `tabIndex=-1`(Tab 제외), `mousedown` 기본 동작 취소(클릭 포커스 · 선택 시작 없음), 라벨 `click` 기본 동작 취소, 그래도 들어온 포커스(`focus()` · `autoFocus` · 바깥 `<label>` · 터치)는
+  직전 요소로 되돌림, CSS `user-select: none` · `cursor: default`, 비밀번호 눈 버튼 `disabled`(Figma 읽기 전용 눈 색 = 비활성 색). `disabled`가 아니어서 값은 폼과 함께 제출되고
+  접근성 트리에는 읽기 전용 텍스트 상자(라벨 · 값 · 설명)로 남습니다 — Windows UI Automation으로 Chromium · Firefox에서 `IsReadOnly=True` · 화면 안 확인.
+  `pointer-events: none`은 쓰지 않습니다(Firefox가 칸을 화면 밖으로 알리고 접근성 위치 탐색이 칸을 찾지 못함). Figma Input Rules "상태 · 인터랙션"에 같은 행이 필요합니다.
+
 ## 상태
 
 ## Props

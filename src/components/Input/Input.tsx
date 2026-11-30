@@ -1,4 +1,4 @@
-import { forwardRef, useId, useRef, useState, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from 'react';
+import { forwardRef, useId, useRef, useState, type ComponentPropsWithoutRef, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from 'react';
 import { EyeIcon, EyeSlashIcon, XIcon } from '../../icons';
 import { cx } from '../../utils/cx';
 import { FieldLabelRow, FieldMessage, setNativeValue, useFieldValue, useMergedRef, type FieldMessageType, type FieldSize } from '../Field';
@@ -16,6 +16,8 @@ export type InputProps = Omit<ComponentPropsWithoutRef<'input'>, 'size' | 'class
   messageType?: FieldMessageType;
   /** 오류 — 빨간 테두리로 표시하고 화면 낭독기에도 오류 상태를 알립니다. */
   invalid?: boolean;
+  /** 읽기 전용 — 값을 보여 주기만 하고 사용자 조작을 받지 않습니다. 클릭 · Tab · 라벨 클릭 · `focus()`로 포커스를 받지 않고, 입력 · 커서 · 글자 선택 · 지우기 버튼이 없으며 비밀번호 눈 버튼도 누를 수 없습니다. `disabled`와 달리 값은 폼과 함께 제출되고, 화면 낭독기는 값과 "읽기 전용" 상태를 읽습니다. */
+  readOnly?: boolean;
   /** 마우스를 올리거나 키보드 포커스를 받으면 지우기 버튼(X)을 보여 줍니다. 비밀번호 칸(Figma `password_field`)에는 지우기 버튼이 없어 `type="password"`이면 기본으로 꺼집니다. @default type이 'password'가 아니면 true */
   clearable?: boolean;
   /** 지우기 버튼으로 값을 비운 뒤 호출됩니다. */
@@ -52,6 +54,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     onChange,
     disabled,
     readOnly,
+    tabIndex,
+    onFocus,
+    onMouseDown,
     'aria-describedby': describedBy,
     ...rest
   },
@@ -77,6 +82,26 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     onClear?.();
   };
 
+  // Read-only: the field only shows its value, so it takes no part in interaction. The native `readonly` attribute alone
+  // blocks editing but leaves the input focusable (click, Tab, label, focus()) with a caret and text selection.
+  // Here: out of the Tab order (tabIndex -1); a press is cancelled (mousedown is where browsers move focus and start a
+  // selection; Input.css makes the value unselectable); the own label does not move focus; and focus that still arrives
+  // (focus(), autoFocus, an outside <label>, a touch browser) goes straight back to where it came from — before the next paint.
+  // Not `disabled`: the value is still submitted and screen readers still read it as a read-only text box.
+  const keepLabelFromFocusing = readOnly ? (event: MouseEvent<HTMLLabelElement>) => event.preventDefault() : undefined;
+  const handleMouseDown = (event: MouseEvent<HTMLInputElement>) => {
+    onMouseDown?.(event);
+    if (readOnly) event.preventDefault();
+  };
+  const handleFocus = (event: FocusEvent<HTMLInputElement>) => {
+    onFocus?.(event);
+    if (!readOnly) return;
+    const input = event.currentTarget;
+    const previous = event.relatedTarget;
+    if (previous instanceof HTMLElement || previous instanceof SVGElement) previous.focus({ preventScroll: true });
+    if (input.ownerDocument.activeElement === input) input.blur();
+  };
+
   return (
     <div
       className={cx('ds-field', 'ds-input', className)}
@@ -89,7 +114,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     >
       {label != null && label !== false && (
         <FieldLabelRow required={required}>
-          <label className="ds-field__label" htmlFor={inputId}>
+          <label className="ds-field__label" htmlFor={inputId} onClick={keepLabelFromFocusing}>
             {label}
           </label>
         </FieldLabelRow>
@@ -107,6 +132,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           onChange={handleChange}
           disabled={disabled}
           readOnly={readOnly}
+          tabIndex={readOnly ? -1 : tabIndex}
+          onFocus={handleFocus}
+          onMouseDown={handleMouseDown}
           aria-invalid={invalid || undefined}
           aria-describedby={cx(describedBy, hasMessage && messageId) || undefined}
         />
@@ -117,7 +145,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             aria-label={revealed ? '비밀번호 숨기기' : '비밀번호 표시'}
             aria-pressed={revealed}
             aria-controls={inputId}
-            disabled={disabled}
+            // Read-only: the eye stays visible in the Figma read-only colour (icon/read-only = icon/disabled) but is not a control.
+            disabled={disabled || readOnly}
             onClick={() => setRevealed((r) => !r)}
           >
             {revealed ? <EyeSlashIcon /> : <EyeIcon />}

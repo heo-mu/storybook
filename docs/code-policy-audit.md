@@ -15,19 +15,19 @@ Storybook 각 Usage 문서의 **정책** 절은 이 표의 ID를 그대로 씁�
 
 ## 요약
 
-전체 **228개** — 분류 A 100 · B 109 · C 19.
+전체 **229개** — 분류 A 100 · B 110 · C 19.
 
 | 처리 상태 | 뜻 | 개수 |
 | --- | --- | --- |
 | **Figma 정의 정책** | Figma 변형 · 컴포넌트 속성 · 변수 · 스타일로 정의되어 디자인과 코드가 같은 값을 씀(Figma 재조회로 확인) | 89 |
 | **Figma 문서화 정책** | 변형으로 그리지 않는 동작 · 규칙 — Figma "Design System Rules" 02–09장 표와 컴포넌트 Dev Mode 주석에 기록(Figma 재조회로 확인) | 119 |
 | **개발 구현 세부 사항** | 디자인 컴포넌트에 넣지 않는 기술 구현 — 코드 문서(docs/components · Storybook "개발 구현 세부 사항")에만 둠. Figma Rules 10장은 2026-10-28 디자이너 개정으로 없어졌고 되살리지 않음 | 19 |
-| **Figma 반영 대기** | Figma 정리가 필요하지만 아직 반영하지 않은 항목 — 반영 완료로 표시하지 않음 | 1 |
+| **Figma 반영 대기** | Figma 정리가 필요하지만 아직 반영하지 않은 항목 — 반영 완료로 표시하지 않음 | 2 |
 
 | 분류 \ 상태 | Figma 정의 | Figma 문서화 | 개발 구현 | 반영 대기 |
 | --- | --- | --- | --- | --- |
 | A 시각 상태 | 89 | 10 | 0 | 1 |
-| B 동작 · 상호작용 | 0 | 109 | 0 | 0 |
+| B 동작 · 상호작용 | 0 | 109 | 0 | 1 |
 | C 기술 구현 | 0 | 0 | 19 | 0 |
 
 분류 원칙: **A** 시각 상태는 가능한 한 Figma 변형 · 속성(기존 토큰 사용), **B** 동작은 불필요한 변형 대신 규칙 문서 · 주석, **C** 기술 구현은 개발 문서에만.
@@ -315,6 +315,7 @@ Accordion `accordion-item 1035:15648` · Alert `alert 179:6087` · Breadcrumb `b
 | INPU-05 | A | — | 외부 아이콘 인스턴스 | 눈 아이콘 로컬화(2026-10-28) → 아이콘 라이브러리 `icon/Eye` · `Eye-close`(2026-10-30) | 구조 | Figma 정의 정책 | password_field 1440:8466 |
 | INPU-06 | A | — | 미사용 토큰 | `input/outline/label/*` 4 삭제 | 변수(AC) | Figma 정의 정책 | input |
 | INPU-07 | A | 눈 아이콘이 외부 `colors/icon/secondary`에 묶여 비활성 · 읽기 전용도 진한 색(F117) | — | 상태별 로컬 `input/outline/icon/{hover,focus,completed,error,disabled,read-only}`로 재연결 — 비활성 · 읽기 전용 눈 #a1a8b5(코드는 원래 이 색, 2026-11-03) | 바인딩(AH → AQ) | Figma 정의 정책 | password_field 1440:8466 |
+| INPU-08 | B | readonly만 전달 — 클릭 · Tab · 라벨 · focus()로 포커스, 커서 · 글자 선택 | Read-only 조작 규칙 없음(모양만) | 읽기 전용은 조작하지 않음: Tab 제외 · 누름 · 라벨 포커스 없음 · 들어온 포커스는 되돌림 · 선택 없음 · 눈 버튼 비활성. 값 제출 · 접근성 트리(읽기 전용 텍스트 상자) 유지 — 2026-11-30 사용자 요청 | Input Rules 행 추가 필요 | Figma 반영 대기 | Input Rules 1849:9416 |
 
 ### Link
 
@@ -570,6 +571,7 @@ Accordion `accordion-item 1035:15648` · Alert `alert 179:6087` · Breadcrumb `b
 ## Figma 반영 대기
 
 - **TABL-02** Table: Textarea 유형 한 줄 Input — Figma 안에서 읽기(두 줄 + 말줄임)와 편집(한 줄 Input) 모양이 다릅니다(F58). 편집 컨트롤을 바꾸는 디자인 결정이라 보류합니다(v1.0-candidate V-14).
+- **INPU-08** Input: Read-only는 조작하지 않음(2026-11-30 사용자 요청, 코드 반영) — Figma Input Rules(1849:9416) "상태 · 인터랙션"에 행 추가가 필요합니다. 이번 작업은 Figma를 수정하지 않았습니다.
 
 SEGM-03(효과 스타일은 2026-10-20에 이미 등록 — 기록 누락)과 SWIT-02 · TOOL-05 · NAVI-08(Rules 09 행)은 2026-11-03 전체 QA에서 반영했습니다([figma-fix-requests AQ절](./figma-fix-requests.md)).
 같은 날 `docs/components`에만 있던 ID 50개와 새 ID 10개를 각 컴포넌트 표에 더했습니다([QA 기록](./qa/full-system-audit-2026-11-03.md)).
