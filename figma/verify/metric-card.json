@@ -9,14 +9,15 @@
         "Header": ".ds-metric-card__header",
         "Header/icon_size": ".ds-metric-card__icon",
         "Header/Title": ".ds-metric-card__title",
-        "Value row": ".ds-metric-card__value-row",
-        "Value row/Value": ".ds-metric-card__value",
-        "Value row/Unit": ".ds-metric-card__unit",
-        "Comparison row": ".ds-metric-card__comparison",
-        "Comparison row/metric-trend": ".ds-metric-trend",
-        "Comparison row/metric-trend/icon_size": ".ds-metric-trend__icon",
-        "Comparison row/metric-trend/Change": ".ds-metric-trend__label",
-        "Comparison row/Comparison": ".ds-metric-card__comparison-text"
+        "Frame 2147239476": ".ds-metric-card__body",
+        "Frame 2147239476/Value row": ".ds-metric-card__value-row",
+        "Frame 2147239476/Value row/Value": ".ds-metric-card__value",
+        "Frame 2147239476/Value row/Unit": ".ds-metric-card__unit",
+        "Frame 2147239476/Comparison row": ".ds-metric-card__comparison",
+        "Frame 2147239476/Comparison row/metric-trend": ".ds-metric-trend",
+        "Frame 2147239476/Comparison row/metric-trend/icon_size": ".ds-metric-trend__icon",
+        "Frame 2147239476/Comparison row/metric-trend/Change": ".ds-metric-trend__label",
+        "Frame 2147239476/Comparison row/Comparison": ".ds-metric-card__comparison-text"
       },
       "glyphTolerances": {
         "Header/Title": {

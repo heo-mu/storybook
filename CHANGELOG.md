@@ -12,8 +12,9 @@
 - **Changed — MetricCard 간격**(Figma metric-card 697:4487, 사용자 수정): 머리글과 본문 사이 12 → 8(`m-2`), 값 행과 비교 행 사이 12 → 4(`m-1`) —
   값 · 비교 행을 Figma Value / Comparison 컨테이너(1882:9687)처럼 `.ds-metric-card__body`로 묶었습니다. 카드 높이는 내용대로(모든 부분 136 → 124, 비교 없음 100 → 96).
   padding 16 · 아이콘 20 · 아이콘과 제목 6은 이미 같았습니다. 글자 · 색 · 아이콘 · 모서리 · 그림자 · Props는 그대로(참조 이미지 띠 비교로 3 엔진 확인).
-- **스토리**: Gallery "Variants"에 Figma 간격 검사(play). Figma MCP 인증이 없어 값은 사용자가 준 Figma 값 기준이고, 로컬 Figma 스냅샷(`figma/geometry` · `figma/reference`의
-  metric-card)은 변경 전이라 다시 내보내기 전까지 `verify-figma metric-card`가 높이와 아래 두 행 위치를 다르게 보고합니다.
+- **스토리**: Gallery "Variants"에 Figma 간격 검사(play).
+- **Figma 스냅샷**(같은 날, Figma 재조회): metric-card geometry · 참조 이미지(402×140)를 다시 내보내고 검증 설정에 본문 컨테이너(`Frame 2147239476` → `.ds-metric-card__body`)를
+  더했습니다 — `verify-figma metric-card` 3 엔진 통과. 바인딩은 카드 간격 `spacing/margin/m-2`(코드와 같음), 본문 간격 4는 변수 없음(F124, 코드는 같은 값 `m-1`) — CSS 변경 없음.
 
 ### Input 읽기 전용 — 조작하지 않음 (2026-11-30)
 
