@@ -45,17 +45,43 @@
 - 이미 실행 중인 검사는 새로 시작하지 않고 그 로그의 결과를 회수한다. 빌드와 브라우저 테스트는 동시에 실행하지 않는다.
 - 실제 종료 코드가 확인되지 않은 검사는 통과로 보고하지 않는다. 실패하면 원인을 고치고 그 범위만 다시 검증한다.
 
-## 4. 커밋 · 배포 흐름
+## 4. 커밋 · Push · 배포 흐름
+
+저장소는 두 개이고 역할을 섞지 않습니다(2026-12-01부터).
+
+| remote | 저장소 | 역할 | 계정(URL에 포함) |
+| --- | --- | --- | --- |
+| `origin` | `JHsolution0408/Web-Design-System` (Private) | **기준 저장소** — 모든 커밋은 여기에 먼저 Push | `jh-jeehoon-park` |
+| `deploy` | `heo-mu/storybook` (Public) | **Vercel 배포 전용** — `origin/main`의 검증된 커밋만 fast-forward로 받음. 직접 커밋 · 다른 브랜치 Push 금지 | `heo-mu` |
+
+계정마다 자기 저장소에만 쓰기 권한이 있습니다(`heo-mu`는 회사 저장소를 볼 수 없고, `jh-jeehoon-park`은 배포 저장소 읽기만 가능).
+URL의 계정 이름은 자격 증명 관리자(GCM)의 계정 선택 창을 피하기 위한 것입니다. 비대화형 세션에서는 `GCM_INTERACTIVE=never GIT_TERMINAL_PROMPT=0`을 붙입니다.
+새 클론의 remote 설정:
+
+```sh
+git remote set-url origin https://jh-jeehoon-park@github.com/JHsolution0408/Web-Design-System.git
+git remote add deploy https://heo-mu@github.com/heo-mu/storybook.git
+```
 
 1. 변경 파일만 Stage(다른 세션의 미커밋 변경은 보존, 공유 문서는 "HEAD + 이번 헝크"만 index에 올림)
 2. 격리 검증: `git stash push --keep-index` → typecheck · lint · 해당 컴포넌트 검증 → `git stash pop`
-3. 로컬 커밋(관련 파일만) → `git push https://jh-jeehoon-park@github.com/JHsolution0408/Web-Design-System.git main`
-   (형상 관리 저장소 `JHsolution0408/Web-Design-System`, 2026-12-01부터 — 이전 `heo-mu/storybook`. URL의 계정 이름은 자격 증명 관리자 계정 선택 창 회피용)
-4. Vercel 자동 배포: `https://storybook-heo-mu.vercel.app/index.json`의 `last-modified`가 커밋 시각보다 새로워질 때까지 확인한 뒤,
+3. **회사 Push**: 로컬 커밋(관련 파일만) → `git push origin main` → `git status -sb`가 `## main...origin/main`(ahead 없음)인지 확인
+4. **배포 동기화**(배포가 필요할 때만, 3을 마친 커밋만):
+
+   ```sh
+   git fetch origin && git fetch deploy
+   git log --oneline origin/main..deploy/main   # 비어 있어야 함 — 배포 저장소에만 있는 커밋이 있으면 멈추고 보고(덮어쓰지 않음)
+   git log --oneline deploy/main..origin/main   # 이번에 배포될 커밋
+   git diff deploy/main origin/main -- . ':!AGENTS.md' | grep '^+' | grep -inE 'ghp_|github_pat_|figd_|npm_|AKIA|-----BEGIN|passw|secret|api[_-]?key|token[=:]'   # 공개 저장소 — 출력이 없어야 함(이 줄 자체가 걸리므로 AGENTS.md는 눈으로 확인)
+   git push deploy origin/main:main             # fast-forward만. --force · --force-with-lease 금지
+   ```
+
+   로컬 `main`이 아니라 `origin/main`을 보내므로, 회사 저장소에 올라가지 않은 커밋은 배포 저장소로 가지 않습니다.
+5. **Vercel 확인**(기존 프로젝트 `storybook-heo-mu`, 배포 저장소 `main`에 연결): `https://api.github.com/repos/heo-mu/storybook/commits/<sha>/status`의
+   Vercel 상태가 `success`, `https://storybook-heo-mu.vercel.app/index.json`의 `last-modified`가 Push 시각보다 새로운지 확인한 뒤
    실제 배포된 스토리(iframe)에서 변경 사항을 측정합니다. 새 Vercel 프로젝트 · npm 배포는 하지 않습니다.
-   이 Vercel 프로젝트는 이전 저장소 `heo-mu/storybook`에 연결되어 있어, Vercel의 Git 연결을 바꾸기 전에는 새 저장소 Push로 배포되지 않습니다.
-5. 끝나지 않은 테스트를 통과로 보고하지 않습니다.
+6. 끝나지 않은 테스트를 통과로 보고하지 않습니다.
 
 ## 5. 보고 형식
 
-변경 전후 차이(Figma ↔ 코드) · 수정 파일 · 검증 결과(통과 수치 · 기록한 차이와 사유 · 생략한 검사) · 커밋 ID · Push · 배포 URL · 남은 문제.
+변경 전후 차이(Figma ↔ 코드) · 수정 파일 · 검증 결과(통과 수치 · 기록한 차이와 사유 · 생략한 검사) · 커밋 ID · Push(회사 `origin` · 배포 `deploy` 구분) · 배포 URL · 남은 문제.
