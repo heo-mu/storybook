@@ -339,6 +339,32 @@ Calendar와 DatePicker를 `DatePicker` 하나로 통합하면서 Figma의 Select
 
 알림(Alert) 행을 복제해 그 아래에 넣었습니다(1656:7954, 글자 1656:7956 · 7957 · 7959 · 7961). 정책 · 적용 대상 "주의 / Alert · Toast (Warning)", 사용 규칙 "작업은 이어갈 수 있지만 확인이 필요한 일을 알립니다. 예: 일부 데이터만 표시, 곧 만료되는 설정. 작업을 막는 문제는 오류, 잘 끝난 일은 성공, 참고할 내용은 안내로 보여 줍니다. 무엇을 확인하면 되는지 한 문장으로 쓰고, 바로 확인할 수 있으면 버튼을 함께 둡니다.", 디자인 기준 "Warning 상태 — 주황 삼각형 아이콘과 warning 색. 자리와 크기는 다른 상태와 같습니다. 화면에 남겨야 하면 Alert, 잠깐 알리면 Toast(5초)." Rules 프레임은 세로 자동 레이아웃이라 아래 장은 자동으로 밀렸습니다(06장 296 → 388px).
 
+## AU. metric-card 본문 컨테이너 간격 변수 연결 — F124 (2026-11-30, 사용자 승인 작업)
+
+사용자 요청("1882:9687의 itemSpacing 4px을 `spacing/margin/m-1`에 연결, 간격 · 디자인은 그대로")에 따라 바인딩 하나만 바꿨습니다.
+
+| # | 항목 | 변경 전 | 변경 후 | 노드 · ID |
+| --- | --- | --- | --- | --- |
+| 1 | metric-card Value / Comparison 컨테이너(레이어 `Frame 2147239476`) itemSpacing | 4, 변수 없음(F124) | 4, `spacing/margin/m-1`(Primitive, 로컬, GAP 범위) | 1882:9687 · VariableID:21:2222 |
+
+레이어 이름 · 크기 · padding · 다른 바인딩은 그대로입니다. 인스턴스 12개(🔵 Ver 0.5 4 · legacy 8)는 재정의 없이 4를 쓰고 있어 새 바인딩을 그대로 이어받습니다.
+
+**검증**: 바인딩 전후 geometry 같음(386×124), 다시 읽은 바인딩 — 카드 `spacing/margin/m-2` · 컨테이너 `spacing/margin/m-1` · Header · Value row `p-1_5` · Comparison row `p-2`.
+새 스크린샷이 `figma/reference/metric-card.png`(38c4975)와 픽셀 차이 0, geometry도 `figma/geometry/metric-card.json`과 같아 스냅샷 · Storybook · CSS(`--spacing-margin-m-1`)는 바꾸지 않았습니다.
+
+**다른 세션 인계 — `figma/text-fills.json`(미커밋)**: 2026-11-30 metric-card에 컨테이너가 생겨 글자 레이어 경로가 바뀌었습니다. `"metric-card" → "d"`의 키 4개만 앞에 `Frame 2147239476/`를 붙이면 되고, 값(Figma 글자 채움)은 그대로입니다(2026-11-30 Figma 재조회).
+
+| 지금 키 | 새 키 | 값(그대로) |
+| --- | --- | --- |
+| `Header/Title` | (그대로) | `colors/text/secondary` |
+| `Value row/Value` | `Frame 2147239476/Value row/Value` | `colors/text/primary` |
+| `Value row/Unit` | `Frame 2147239476/Value row/Unit` | `colors/text/secondary` |
+| `Comparison row/metric-trend/Change` | `Frame 2147239476/Comparison row/metric-trend/Change` | `colors/text/brand` |
+| `Comparison row/Comparison` | `Frame 2147239476/Comparison row/Comparison` | `colors/text/secondary` |
+
+확인: `node scripts/verify-figma.mjs metric-card --browser=<engine>` 뒤 `node scripts/verify-text-tokens.mjs --browser=<engine> metric-card` — 지금은 "1 text boxes compared … 4 without a Figma fill entry", 키를 바꾸면 5개 모두 비교되어야 합니다.
+`figma/text-fills.known.json`에는 metric-card 항목이 없습니다.
+
 ## AQ. 전체 자율 QA — Figma 일괄 수정 (2026-11-03, 사용자 승인 작업)
 
 전체 QA 브리프("실제 Figma와 코드 모두 수정해", Figma 컴포넌트 · Variables · Rules 수정 권한)에 따라 고쳤습니다. 컴포넌트를 다시 만들지 않았고 인스턴스 연결 · 변수 ID는 그대로입니다.

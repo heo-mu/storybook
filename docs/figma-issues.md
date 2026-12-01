@@ -210,7 +210,7 @@ Button 구현 중 **[Platform] Web Design System** (`Ry3WecA6sP6lKPop1vXrTp`, �
 | F121 | **chart State 값 오타 `Hilighted`(변형 9개, 2026-11-03)** | 검증 이름 그대로 | **해결(2026-11-03, AQ)** — `Highlighted` |
 | F122 | **남아 있던 외부 변수 · 스타일 없는 효과(2026-11-03)** — dropdown-menu · dropdown-menu-sub 테두리 두께 · 구분선 세로 여백(외부 `border-width` · `py-1`), dashboard-filter-bar 달력 아이콘(외부 `colors/icon/secondary`), card 그림자(elevation-3과 같은 값인데 스타일 없음) | 같은 값으로 구현 | **해결(2026-11-03, AQ)** — 같은 값의 로컬 변수 · 효과 스타일로 |
 | F123 | **09장 첫 행 "상태 변화는 애니메이션 없이 바로" ↔ 같은 장의 움직임 행(F103 ①), 내비게이션 · Switch · 툴팁 행 없음(2026-11-03)** | 코드는 움직임 행 + 요청 AM · AN · AO대로 | **해결(2026-11-03, AQ)** — 첫 행에 "아래 행에 따로 정한 움직임은 예외입니다." 추가, 3개 행 추가 |
-| F124 | **metric-card Value / Comparison 컨테이너(1882:9687, 2026-11-30 사용자 추가)의 간격 4가 변수에 연결되지 않음, 레이어 이름이 자동 이름 `Frame 2147239476`** — 카드 간격 8은 `spacing/margin/m-2`, padding 16은 `p-4`, 행 안 간격은 `p-1_5` · `p-2`로 연결되어 있음(Figma 재조회) | 코드는 같은 값 `--spacing-margin-m-1`(4)을 씀, 화면 차이 없음. 검증 설정(figma/verify/metric-card.json)은 지금 레이어 이름으로 매핑 — 이름을 바꾸면 geometry 재내보내기 · 매핑 갱신 필요 | 간격 4를 `spacing/margin/m-1`(또는 같은 값 변수)에 연결, 레이어 이름 정리(예: Body) |
+| F124 | **metric-card Value / Comparison 컨테이너(1882:9687, 2026-11-30 사용자 추가)의 간격 4가 변수에 연결되지 않음, 레이어 이름이 자동 이름 `Frame 2147239476`** — 카드 간격 8은 `spacing/margin/m-2`, padding 16은 `p-4`, 행 안 간격은 `p-1_5` · `p-2`로 연결되어 있음(Figma 재조회) | 코드는 같은 값 `--spacing-margin-m-1`(4)을 씀, 화면 차이 없음. 검증 설정(figma/verify/metric-card.json)은 지금 레이어 이름으로 매핑 — 이름을 바꾸면 geometry 재내보내기 · 매핑 갱신 필요 | **해결(2026-11-30, AU)** — 간격 4를 `spacing/margin/m-1`(VariableID:21:2222)에 연결(값 · 크기 · 화면 그대로, 인스턴스 12개 상속). 레이어 이름 정리(예: Body)는 남은 제안 — 바꾸면 geometry · 검증 매핑 · text-fills 키 갱신 |
 
 ## D. 작업 중 관찰된 원본 변경
 

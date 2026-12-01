@@ -34,7 +34,7 @@
 | file-uploader (FileUploader · Loading) | ✓ file-uploader 651:3945 · 5/5<br>file-uploader-item 651:3999 · 4/4<br>loading 675:5644 · 2/2 | ✓ | ✓ 11/11 / 11/11 / 11/11 | ✓ play 2 · 스토리 18 | ✓ 경고 0 | ✓ |
 | input (Input) | ✓ input 76:2945 · 21/21 · password_field 1440:8466 · 24/24 (2026-10-28, 2026-10-30 눈 아이콘 `icon/Eye` · `icon/Eye-close` — Disabled · Read-only 아이콘 색은 F117, 2026-11-03 Figma 재연결로 코드와 같아짐 · 참조 이미지 갱신) | ✓ | ✓ 45/45 / 45/45 / 45/45 — Firefox 비밀번호 마스킹 글자(U+25CF) 12건은 기록(knownDifferences) | ✓ play 7 · 스토리 19 (2026-11-30 Read-only 조작 차단 — INPU-08) | ✓ 경고 0 | ✓ |
 | link (Link) | ✓ link 111:1509 · 21/21 (2026-10-28 Type 축) | ✓ | ✓ 21/21 / 21/21 / 21/21 | ✓ play 3 · 스토리 9 | ✓ 경고 0 | ✓ |
-| metric-card (MetricCard) | ✓ metric-card 697:4487 · 1/1 (2026-11-30 Figma 간격: 머리글 ↔ 본문 8 `m-2`, 값 ↔ 비교 4(변수 없음, F124), 높이 124 — geometry · 참조 이미지 재내보내기) | ✓ | ✓ 1/1 / 1/1 / 1/1 | ✓ play 2 · 스토리 5 | ✓ 경고 0 | ✓ |
+| metric-card (MetricCard) | ✓ metric-card 697:4487 · 1/1 (2026-11-30 Figma 간격: 머리글 ↔ 본문 8 `m-2`, 값 ↔ 비교 4 `m-1`(F124 해결), 높이 124 — geometry · 참조 이미지 재내보내기) | ✓ | ✓ 1/1 / 1/1 / 1/1 | ✓ play 2 · 스토리 5 | ✓ 경고 0 | ✓ |
 | metric-trend (MetricTrend) | ✓ metric-trend 697:4482 · 12/12 | ✓ | ✓ 12/12 / 12/12 / 12/12 | ✓ play 1 · 스토리 6 | ✓ 경고 0 | ✓ |
 | navigation (Navigation) | ✓ item_parent 180:5246 · 4/4<br>item_link 180:6174 · 4/4<br>item_child 180:6249 · 4/4 (2026-11-02 하위 메뉴 펼침 · 접힘 움직임 — shadcn/ui, 끝난 배치 = LNB 예시; Rules 09 행 요청 AO) | ✓ | ✓ 12/12 / 12/12 / 12/12 | ✓ play 2 · 스토리 9 (2026-11-02 실측) | ✓ 경고 0 | ✓ |
 | pagination (Pagination) | ✓ pagination 132:871 · 3/3<br>pagination_item 132:520 · 24/24<br>pagination_control 132:604 · 48/48 | ✓ | ✓ 75/75 / 75/75 / 75/75 | ✓ play 2 · 스토리 11 | ✓ 경고 0 | ✓ |

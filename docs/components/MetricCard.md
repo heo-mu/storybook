@@ -59,7 +59,7 @@ Figma 변형으로 그리지 않는 동작입니다. Figma **Design System Rules
   본문은 Figma Value / Comparison 컨테이너(1882:9687 — padding 0)이고 값과 단위 행 · 비교 행(증감 + 문구)이 4(`m-1`) 간격입니다(36 + 4 + 24 = 64).
   높이는 내용대로(Hug) — 모든 부분이 있으면 124, 비교가 없으면 96. 2026-11-30 Figma 변경 전에는 세 줄이 `m-3`(12) 간격, 높이 136이었습니다.
   Figma 바인딩(2026-11-30 재조회): 카드 간격 8 `spacing/margin/m-2` · padding `p-4` · 머리글 · 값 행 간격 `p-1_5` · 비교 행 간격 `p-2` — 코드와 같음.
-  본문 컨테이너(레이어 이름 `Frame 2147239476`)의 간격 4는 변수에 연결되어 있지 않아 코드는 같은 값의 `m-1`을 씁니다(F124).
+  본문 컨테이너(레이어 이름 `Frame 2147239476`)의 간격 4는 `spacing/margin/m-1` — 2026-11-30 Figma에서 연결(F124 해결, figma-fix-requests AU절), 코드와 같음.
 - 값은 `3xl/leading-normal/semibold`, 비교 행은 Figma comparison row(`trend` + "Comparison" 글자)입니다.
 
 

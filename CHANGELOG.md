@@ -14,7 +14,7 @@
   padding 16 · 아이콘 20 · 아이콘과 제목 6은 이미 같았습니다. 글자 · 색 · 아이콘 · 모서리 · 그림자 · Props는 그대로(참조 이미지 띠 비교로 3 엔진 확인).
 - **스토리**: Gallery "Variants"에 Figma 간격 검사(play).
 - **Figma 스냅샷**(같은 날, Figma 재조회): metric-card geometry · 참조 이미지(402×140)를 다시 내보내고 검증 설정에 본문 컨테이너(`Frame 2147239476` → `.ds-metric-card__body`)를
-  더했습니다 — `verify-figma metric-card` 3 엔진 통과. 바인딩은 카드 간격 `spacing/margin/m-2`(코드와 같음), 본문 간격 4는 변수 없음(F124, 코드는 같은 값 `m-1`) — CSS 변경 없음.
+  더했습니다 — `verify-figma metric-card` 3 엔진 통과. 바인딩은 카드 간격 `spacing/margin/m-2`(코드와 같음), 본문 간격 4는 변수가 없던 것을 Figma에서 `spacing/margin/m-1`에 연결(F124 해결, 사용자 승인 — figma-fix-requests AU절) — CSS 변경 없음.
 
 ### Input 읽기 전용 — 조작하지 않음 (2026-11-30)
 

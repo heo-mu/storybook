@@ -49,9 +49,11 @@
 
 1. 변경 파일만 Stage(다른 세션의 미커밋 변경은 보존, 공유 문서는 "HEAD + 이번 헝크"만 index에 올림)
 2. 격리 검증: `git stash push --keep-index` → typecheck · lint · 해당 컴포넌트 검증 → `git stash pop`
-3. 로컬 커밋(관련 파일만) → `git push https://heo-mu@github.com/heo-mu/storybook.git main`(자격 증명 관리자 계정 선택 창 회피)
+3. 로컬 커밋(관련 파일만) → `git push https://jh-jeehoon-park@github.com/JHsolution0408/Web-Design-System.git main`
+   (형상 관리 저장소 `JHsolution0408/Web-Design-System`, 2026-12-01부터 — 이전 `heo-mu/storybook`. URL의 계정 이름은 자격 증명 관리자 계정 선택 창 회피용)
 4. Vercel 자동 배포: `https://storybook-heo-mu.vercel.app/index.json`의 `last-modified`가 커밋 시각보다 새로워질 때까지 확인한 뒤,
    실제 배포된 스토리(iframe)에서 변경 사항을 측정합니다. 새 Vercel 프로젝트 · npm 배포는 하지 않습니다.
+   이 Vercel 프로젝트는 이전 저장소 `heo-mu/storybook`에 연결되어 있어, Vercel의 Git 연결을 바꾸기 전에는 새 저장소 Push로 배포되지 않습니다.
 5. 끝나지 않은 테스트를 통과로 보고하지 않습니다.
 
 ## 5. 보고 형식
