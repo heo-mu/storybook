@@ -1,3 +1,2 @@
-* text=auto eol=lf
-*.png binary
-*.woff2 binary
+# Prebuilt static files: store and check out every file exactly as built (no line-ending conversion).
+* -text

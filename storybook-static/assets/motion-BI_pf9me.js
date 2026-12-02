@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";async function t(){await r(()=>n(document.getAnimations().filter(e=>e.playState===`running`&&Number.isFinite(e.effect?.getComputedTiming().endTime??1/0)).length).toBe(0),{timeout:3e3})}var n,r;function i(){return(i=e((()=>{({expect:n,waitFor:r}=__STORYBOOK_MODULE_TEST__)})))()}export{t as n,i as t};

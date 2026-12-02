@@ -1,7 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm install",
-  "buildCommand": "npm run build-storybook",
-  "outputDirectory": "storybook-static"
+  "installCommand": "",
+  "buildCommand": "echo \"prebuilt Storybook static site: nothing to build\"",
+  "outputDirectory": "storybook-static",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
 }
