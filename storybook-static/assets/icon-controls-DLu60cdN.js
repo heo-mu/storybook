@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t}from"./iframe-CkfmTWDH.js";import{i as n,n as r,r as i,t as a}from"./figma-icons-CwotNvdr.js";var o,s,c;function l(){return(l=e((()=>{n(),o=t(),s=[`None`,`CaretLeft`,`CaretRight`,`Plus`],c={None:void 0,CaretLeft:(0,o.jsx)(a,{}),CaretRight:(0,o.jsx)(r,{}),Plus:(0,o.jsx)(i,{})}})))()}export{s as n,l as r,c as t};

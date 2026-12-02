@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{I as t,P as n,R as r,u as i,x as a}from"./icons-T9Jx3JRw.js";var o;function s(){return(s=e((()=>{r(),o={information:a,success:i,warning:n,error:t}})))()}var c;function l(){return(l=e((()=>{c=[`information`,`success`,`warning`,`error`]})))()}export{s as i,l as n,o as r,c as t};

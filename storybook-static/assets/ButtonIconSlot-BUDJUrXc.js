@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t}from"./iframe-CkfmTWDH.js";function n({children:e}){return(0,r.jsx)(`span`,{className:`ds-button__icon`,"aria-hidden":`true`,children:e})}var r;function i(){return(i=e((()=>{r=t()})))()}export{i as n,n as t};
