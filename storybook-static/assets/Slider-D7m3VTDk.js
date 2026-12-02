@@ -1,0 +1,51 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t,t as n}from"./Slider-Bo2medGh.js";import{n as r}from"./iframe-CkfmTWDH.js";import{i,r as a}from"./react-DITjJg24.js";import{c as o,l as s,n as c,r as l,u}from"./blocks-3vmpHj2W.js";import{r as d,t as f}from"./UsageGuidelines-RTp2rEGA.js";import{i as p,r as m,t as h}from"./Slider.showcase.stories-BwqYRyuE.js";function g(e){let t={code:`code`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,table:`table`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,ul:`ul`,...i(),...e.components};return(0,v.jsxs)(v.Fragment,{children:[(0,v.jsx)(o,{title:`Components/Slider/Usage`,id:`components-slider-usage`,name:`Docs`}),`
+`,(0,v.jsx)(t.h1,{id:`slider`,children:`Slider`}),`
+`,(0,v.jsx)(t.p,{children:`정해진 범위에서 수치를 조절합니다. 드래그와 키보드를 지원하며 숫자 입력 필드를 함께 사용할 수 있습니다.`}),`
+`,(0,v.jsx)(l,{of:h}),`
+`,(0,v.jsx)(f,{names:[`slider`]}),`
+`,(0,v.jsx)(t.h2,{id:`사용-시점`,children:`사용 시점`}),`
+`,(0,v.jsxs)(t.ul,{children:[`
+`,(0,v.jsx)(t.li,{children:`인원 · 투명도처럼 최솟값과 최댓값이 정해진 숫자를 고를 때 사용합니다.`}),`
+`]}),`
+`,(0,v.jsx)(t.h2,{id:`종류`,children:`종류`}),`
+`,(0,v.jsxs)(t.ul,{children:[`
+`,(0,v.jsxs)(t.li,{children:[`범위는 `,(0,v.jsx)(t.code,{children:`minValue`}),` · `,(0,v.jsx)(t.code,{children:`maxValue`}),`로 정합니다. 기본은 0부터 100까지입니다.`]}),`
+`,(0,v.jsxs)(t.li,{children:[`값 사이 간격은 `,(0,v.jsx)(t.code,{children:`step`}),`으로 정합니다. 기본은 1입니다.`]}),`
+`,(0,v.jsxs)(t.li,{children:[(0,v.jsx)(t.code,{children:`showInput`}),`을 켜면 오른쪽에 숫자 입력 필드가 보입니다. 기본은 켜짐입니다.`]}),`
+`,(0,v.jsxs)(t.li,{children:[(0,v.jsx)(t.code,{children:`unit`}),`을 주면 숫자 입력 필드 오른쪽과 값 라벨에 단위가 붙습니다.`]}),`
+`,(0,v.jsxs)(t.li,{children:[(0,v.jsx)(t.code,{children:`valueLabel`}),`을 켜면 손잡이 위에 현재 값이 보입니다. 기본은 켜짐입니다.`]}),`
+`,(0,v.jsxs)(t.li,{children:[`숫자 형식은 `,(0,v.jsx)(t.code,{children:`formatOptions`}),`로 바꿉니다.`]}),`
+`]}),`
+`,(0,v.jsx)(t.h2,{id:`상태`,children:`상태`}),`
+`,(0,v.jsx)(l,{of:m}),`
+`,(0,v.jsxs)(t.ul,{children:[`
+`,(0,v.jsx)(t.li,{children:`마우스를 올리거나 드래그하거나 키보드 포커스를 받으면 손잡이 위에 값 라벨이 보입니다.`}),`
+`,(0,v.jsx)(t.li,{children:`드래그하는 동안 손잡이 주위에 반투명한 원이 보입니다.`}),`
+`,(0,v.jsx)(t.li,{children:`키보드 포커스를 받으면 손잡이에 포커스 테두리가 보입니다.`}),`
+`,(0,v.jsxs)(t.li,{children:[(0,v.jsx)(t.code,{children:`disabled`}),`이면 값을 바꿀 수 없습니다.`]}),`
+`]}),`
+`,(0,v.jsx)(t.h2,{id:`사용-예시`,children:`사용 예시`}),`
+`,(0,v.jsx)(s,{language:`tsx`,code:`import { Slider } from '@jhsolution0408/platform-design-system';
+
+<Slider aria-label="인원" minValue={1} maxValue={200} defaultValue={100} unit="명" />
+
+// 제어 컴포넌트 + 변경 완료 시점에만 저장
+<Slider aria-label="투명도" value={opacity} onChange={setOpacity} onChangeEnd={save} step={10} unit="%" />
+
+// 숫자 입력 칸 없이
+<Slider aria-label="볼륨" defaultValue={70} showInput={false} />`}),`
+`,(0,v.jsx)(t.h2,{id:`접근성`,children:`접근성`}),`
+`,(0,v.jsxs)(t.ul,{children:[`
+`,(0,v.jsxs)(t.li,{children:[`화면에 보이는 라벨이 없으므로 `,(0,v.jsx)(t.code,{children:`aria-label`}),` 또는 `,(0,v.jsx)(t.code,{children:`aria-labelledby`}),`로 이름을 꼭 붙입니다.`]}),`
+`,(0,v.jsxs)(t.li,{children:[`숫자 입력 필드의 이름은 `,(0,v.jsx)(t.code,{children:`inputLabel`}),`로 정합니다. 기본은 `,(0,v.jsx)(t.code,{children:`값 입력`}),`입니다.`]}),`
+`,(0,v.jsx)(t.li,{children:`키보드로 이렇게 조작합니다.`}),`
+`]}),`
+`,(0,v.jsxs)(t.table,{children:[(0,v.jsx)(t.thead,{children:(0,v.jsxs)(t.tr,{children:[(0,v.jsx)(t.th,{children:`키`}),(0,v.jsx)(t.th,{children:`동작`})]})}),(0,v.jsxs)(t.tbody,{children:[(0,v.jsxs)(t.tr,{children:[(0,v.jsx)(t.td,{children:`← · → · ↑ · ↓`}),(0,v.jsxs)(t.td,{children:[`한 `,(0,v.jsx)(t.code,{children:`step`}),`만큼 이동`]})]}),(0,v.jsxs)(t.tr,{children:[(0,v.jsx)(t.td,{children:`Page Up · Page Down`}),(0,v.jsx)(t.td,{children:`크게 이동`})]}),(0,v.jsxs)(t.tr,{children:[(0,v.jsx)(t.td,{children:`Home · End`}),(0,v.jsx)(t.td,{children:`최솟값 · 최댓값으로 이동`})]}),(0,v.jsxs)(t.tr,{children:[(0,v.jsx)(t.td,{children:`숫자 입력 필드에서 ↑ · ↓`}),(0,v.jsxs)(t.td,{children:[`한 `,(0,v.jsx)(t.code,{children:`step`}),`만큼 이동`]})]})]})]}),`
+`,(0,v.jsx)(t.h2,{id:`사용-규칙`,children:`사용 규칙`}),`
+`,(0,v.jsxs)(t.ul,{children:[`
+`,(0,v.jsxs)(t.li,{children:[(0,v.jsx)(t.code,{children:`onChange`}),`는 값이 바뀌는 동안 계속 호출됩니다. 저장처럼 한 번만 할 일은 `,(0,v.jsx)(t.code,{children:`onChangeEnd`}),`에서 처리합니다.`]}),`
+`,(0,v.jsxs)(t.li,{children:[(0,v.jsx)(t.code,{children:`onChangeEnd`}),`는 드래그를 마치거나, 키를 누르거나, 숫자 입력 필드의 값을 확정할 때 호출됩니다.`]}),`
+`,(0,v.jsxs)(t.li,{children:[`숫자 입력 필드의 값은 Enter를 누르거나 다른 곳을 선택하면 확정됩니다. 범위를 벗어난 값은 범위 안으로, `,(0,v.jsx)(t.code,{children:`step`}),`에 맞게 바뀝니다.`]}),`
+`]}),`
+`,(0,v.jsx)(t.h2,{id:`props`,children:`Props`}),`
+`,(0,v.jsx)(c,{of:n})]})}function _(e={}){let{wrapper:t}={...i(),...e.components};return t?(0,v.jsx)(t,{...e,children:(0,v.jsx)(g,{...e})}):g(e)}var v;function y(){return(y=e((()=>{v=r(),a(),u(),p(),t(),d()})))()}y();export{_ as default};

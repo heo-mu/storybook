@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t}from"./iframe-CkfmTWDH.js";function n({required:e=!1,children:t}){return(0,r.jsxs)(`div`,{className:`ds-field__label-row`,children:[t,e&&(0,r.jsx)(`span`,{className:`ds-field__required`,"aria-hidden":`true`})]})}var r;function i(){return(i=e((()=>{r=t()})))()}export{i as n,n as t};
