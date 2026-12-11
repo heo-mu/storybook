@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-sJBDdmOt.js";var t,n;function r(){return(r=e((()=>{t=[`md`,`sm`],n=[`full`,`collapsed`]})))()}export{t as n,r,n as t};
